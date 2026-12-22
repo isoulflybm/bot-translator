@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DB_PATH: /data/bot.db
+      WHISPER_DOWNLOAD_ROOT: /models
+    volumes:
+      - bot_data:/data
+      - whisper_models:/models
+    restart: unless-stopped
+
+volumes:
+  bot_data:
+  whisper_models:
